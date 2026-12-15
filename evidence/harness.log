@@ -1,0 +1,49 @@
+case=broker-setup-modelled result=ACCEPT broker-created cover_rate_bps=1000
+case=cover-deposit result=ACCEPT cover=1000
+case=cover-deposit-non-owner result=REJECT tecNO_PERMISSION
+case=cover-deposit-wrong-asset result=REJECT tecWRONG_ASSET
+case=originate-loan result=ACCEPT loan principal=5000 interest=250 debt_total=5250
+case=originate-unsigned result=REJECT temBAD_SIGNER
+case=originate-over-vault-assets result=REJECT tecINSUFFICIENT_FUNDS
+case=cover-withdraw-above-minimum result=ACCEPT cover=600
+case=cover-withdraw-below-minimum result=REJECT tecINSUFFICIENT_FUNDS
+case=loan-pay-partial result=ACCEPT paid=2000 owed=3250
+case=loan-pay-overpay result=REJECT tecLIMIT_EXCEEDED
+case=loan-pay-missing result=REJECT tecNO_ENTRY
+case=default-too-soon result=REJECT tecTOO_SOON
+case=default-non-owner result=REJECT tecNO_PERMISSION
+case=default-cover-absorbs-part result=ACCEPT default loss=3250 cover_absorbed=600 vault_loss=2650 cover=0
+case=clawback-unauthorized result=REJECT tecNO_PERMISSION
+case=clawback-by-issuer result=ACCEPT cover-clawback cover=0
+case=delete-broker-clean result=ACCEPT broker-deleted
+case=delete-broker-with-cover result=REJECT tecHAS_OBLIGATIONS
+case=amendment-lending-off result=REJECT lending-protocol-dependencies-disabled-modelled
+case=resource-exhaustion-100-loans result=ACCEPT loans=100 debt_total=10500 min_cover=1050
+case=account-delete-owner-modelled result=ACCEPT broker-pseudo-account-separate-modelled
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=8db865c4f0a310c31d96dbc8ecb3216ed7608117cd01c7d87c648dd1b3e3d942 actual=3a8424f2346ac00342a3fe929c1c45a0db4229400a5d45380a980c24adaa7718 result=ABORT before-regeneration
+result case=account-delete-owner-modelled final=ACCEPT broker-pseudo-account-separate-modelled
+result case=amendment-lending-off final=REJECT lending-protocol-dependencies-disabled-modelled
+result case=broker-setup-modelled final=ACCEPT broker-created cover_rate_bps=1000
+result case=clawback-by-issuer final=ACCEPT cover-clawback cover=0
+result case=clawback-unauthorized final=REJECT tecNO_PERMISSION
+result case=cover-deposit final=ACCEPT cover=1000
+result case=cover-deposit-non-owner final=REJECT tecNO_PERMISSION
+result case=cover-deposit-wrong-asset final=REJECT tecWRONG_ASSET
+result case=cover-withdraw-above-minimum final=ACCEPT cover=600
+result case=cover-withdraw-below-minimum final=REJECT tecINSUFFICIENT_FUNDS
+result case=default-cover-absorbs-part final=ACCEPT default loss=3250 cover_absorbed=600 vault_loss=2650 cover=0
+result case=default-non-owner final=REJECT tecNO_PERMISSION
+result case=default-too-soon final=REJECT tecTOO_SOON
+result case=delete-broker-clean final=ACCEPT broker-deleted
+result case=delete-broker-with-cover final=REJECT tecHAS_OBLIGATIONS
+result case=loan-pay-missing final=REJECT tecNO_ENTRY
+result case=loan-pay-overpay final=REJECT tecLIMIT_EXCEEDED
+result case=loan-pay-partial final=ACCEPT paid=2000 owed=3250
+result case=manifest-tamper final=ABORT before-regeneration
+result case=originate-loan final=ACCEPT loan principal=5000 interest=250 debt_total=5250
+result case=originate-over-vault-assets final=REJECT tecINSUFFICIENT_FUNDS
+result case=originate-unsigned final=REJECT temBAD_SIGNER
+result case=resource-exhaustion-100-loans final=ACCEPT loans=100 debt_total=10500 min_cover=1050
+result case=shrunk-manifest final=ABORT before-regeneration
+harness=PASS
